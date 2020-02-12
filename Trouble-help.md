@@ -120,7 +120,7 @@ typedef int(WINAPI *FN1PTR)(char *, int);
 
 Like the previous problem, it is a problem of ignorance of the calling convention.
 
-**Solution:** Specify the corresponding calling convention, the same solution as the previous problem
+**Solution:** Specify the corresponding calling convention name, you can check the names of the functions depending of their calling convention [here](https://github.com/EliGor1989/sharedMemoryClient/wiki/Annexes#name-of-the-functions-in-different-calling-convention).
 
 # Errors in the use of DLL in VisualBasic .NET
 ### **1. Error: "Cannot find entry point"**
@@ -149,3 +149,60 @@ In 32bit Visual Basic, it is because you do not recognize the calling convention
 This message appears when we want to use a library that has been compiled under a calling convention not supported by Visual Basic, for example __fastcall is not supported.
 
 # Errors in the use of DLL in Python
+### **1. Error: "AttributeError: Function 'xxxxxxx' not found"**
+In 32-bit python it is because it cannot find the name of the function.
+
+**Soluction:** You must specify the name of the function with its respective decorator corresponding to each calling convention, check the table of names [here](https://github.com/EliGor1989/sharedMemoryClient/wiki/Annexes#name-of-the-functions-in-different-calling-convention).
+
+For 32bits __stdcall convention
+```python
+setInt = getattr(mydll, 'setInt@12')
+```
+
+### **1. Error: "Value error: Procedure called with not enough arguments ( xx bytes missing) or wrong calling convention"**
+In 32-bit python this happens because we load the library with a wrong calling conventions.
+
+**Solution:** Call according to the calling convention.
+For __cdecl 
+```python
+cdll.LoadLibrary
+```
+For  __stdcall
+```python
+windll.LoadLibrary
+```
+**NOTE:** __thiscall and __fastcall are not added to ctypes because they are not compatible with other compilers in any standard way, for more information [here](https://docs.python.org/3/library/ctypes.html)
+
+# Errors in the use of DLL in Matlab
+### **1. Error: "Type 'int__fastcall' was not found.  Defaulting to type error"**
+
+In matlab when calling a type dll we also indicate the load of the extension header file .h, in this header file the type of calling convention is specified, either __fastcall, __cdecl etc.
+
+**Solution:** Delete the calling convention from the .h header file that is loaded together with the library.
+
+### **2. Error: "Error using loadlibrary. No supported compiler was found. You can install the freely available MinGW-w64..."**
+It is likely that in the equipment that we install our Matlab does not have a C/C++ compiler installed, or the compiler that we have in our system is not supported by our Matlab.
+
+**Solution:** To visualize the status of the compilers recognized in matlab we can use the setup command, in its variants `mex -v -setup` and `mex -setup`, to see if it recognizes any compiler in the system.
+If we want to know the list of compilers supported in our Matlab we can visualize in the folder, for example `C:\Program Files\MATLAB\R2018b\bin\win64\mexopts`.
+
+**We must install any C / C ++ compiler from that supported list.**
+ 
+### **3. Error: I have Visual Studio 2017 installed but Matlab doesn't recognize it**
+
+Visual Studio 2017 sometimes give more problems, this occurs because Visual Studio 2017 often installs the entire IDE but **DOES NOT INSTALL the C/C++ compiler**, so Matab will recognize Visual Studio 2017 but cannot register it.
+
+Running que command `mex -v -setup` we can see this output.
+```matlab
+Looking for registry setting 'HKLM \ SOFTWARE \ Wow6432Node \ Microsoft \ VisualStudio \ SxS \ VS7' 15.0 ... Yes ('C: \ Program Files (x86) \ Microsoft Visual Studio \ 2017 \ Enterprise \').
+```
+And Matlab will try to register it but can't do it.!!
+```Matlab
+Executing command 'set" vcroot = C: \ Program Files (x86) \ Microsoft Visual Studio \ 2017 \ Enterprise "& for / f" delims = "% a in (' type" C: \ Program Files ( x86) \ Microsoft Visual Studio \ 2017 \ Enterprise \ VC \ Auxiliary \ Build \ Microsoft.VCToolsVersion.default.txt "') do @if exist" C: \ Program Files (x86) \ Microsoft Visual Studio \ 2017 \ Enterprise \ VC \ Tools \ MSVC \% a \ bin \ HostX64 \ x64 \ cl.exe "call echo% vcroot% 
+'... No.
+``` 
+ 
+Most likely, we have the Visual Studio 2017 IDE installed, but not the C/C++ support, to solve this, we again run the Visual Studio installer and add the "Desktop Development with C++" component. We can verify that C++ support was installed when opening Visual Studio 2017, creating a new project and the option of **"Visual C++"** should be listed.
+
+Now we will open our Matlab again and you must recognize the Visual Studio 2017 compiler.
+
