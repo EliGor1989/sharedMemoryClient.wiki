@@ -1,0 +1,1 @@
+All examples such as client library and the Administration Panel have code documentation in case you want to check the code or adapt it to your needs.
