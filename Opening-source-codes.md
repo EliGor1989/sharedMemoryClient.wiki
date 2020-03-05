@@ -5,7 +5,7 @@ This project was carried out in **C++ builder 6** so that in order to be analyze
 
 **Note:** In the "SMPanel" project folder you will find a dll called smClient.dll, it is the proposed dll to be used, only a copy of it is attached in this folder to be used. The library was compiled for **32bits applications and with the calling conventions __cdecl.**
 
-<img src="Images/CppBuilder.jpg" width="600" />
+<img src="https://github.com/EliGor1989/sharedMemoryClient/blob/master/Images/CppBuilder.jpg" width="800" />
 
 # SMClient
 This project is responsible for generating the shared link library, the generated file will depend on the compilation settings and the calling convention. 
@@ -18,7 +18,7 @@ When you open CodeLite, the Wizard will run to find the compilers that are insta
 
 When we have installed MinGW-TDM we open CodeLite and look for the new compilers for this we go to **_Settings->Build Settings_** here we see an icon of a magnifying glass, when you click we will see a pop-up screen with the list of compilers found, there you must To be listed our MinGW in the versions that we have installed, if you have recognized them we only click on OK, this will add the new compilers found and they will be listed on the left side, we click on OK and that's it.
 
-<img src="Images/MinGW.jpg" width="300" />
+<img src="https://github.com/EliGor1989/sharedMemoryClient/blob/master/Images/MinGW.jpg" width="600" />
 
 After this CodeLite is ready to open our Workspace, we **open our smClient.workspace and we will have two projects available**, one that generates the libraries in its different calling conventions and another project that generates a specific library for Java.
 
@@ -26,7 +26,7 @@ After this CodeLite is ready to open our Workspace, we **open our smClient.works
 The project is based on two main files, both source code and headers:
 * functions.h
 * functions.c
-<img src="Images/Structure.jpg" width="600" />
+<img src="https://github.com/EliGor1989/sharedMemoryClient/blob/master/Images/Structure.jpg" width="800" />
 
 These files contain the functions of creation, manipulation, access, writing, reading and release of shared memories, that is, it is the core of the project.
 **NOTE:** It was created in this way to be able to reuse the functions in other projects, so these files will be imported both in C/C++ projects, in the generation of the standard library and generation of the library for JAVA.
@@ -38,18 +38,17 @@ This project only includes the aforementioned files (functions.c and functions.h
 ##### The architecture
 Right click on the proyect **smClient->Settings** and then on the left side we choose **General**, there we can see that the settings are specified to generate a _**Dynamic Link Library**_ and a little below we can choose the _**Compiler**_, in which we choose if we want to compile for Windows 32Bits or 64 Bits (Remember that we use MinGW).
 
-<img src="Images/smClientSettings.jpg" width="600" />
+<img src="https://github.com/EliGor1989/sharedMemoryClient/blob/master/Images/smClientSettings.jpg" width="800" />
 
 #### Calling Conventions
 This parameter is important only for the generation of 32-bit libraries, since for 64-bit libraries it does not matter the calling convention that we specify the system will create the same library with _the Application Binary Interface (ABI) feature._
 
 All calling convention analyzed are included, it will only be necessary to comment on the one you wish to use in the compilation process, this lines are in _smClient.h_ file.
-
-_//#define CONVENTION __fastcall_
-
-_//#define CONVENTION __cdecl_
-
-_//#define CONVENTION __stdcall_
+```Cpp
+//#define CONVENTION __fastcall
+//#define CONVENTION __cdecl
+//#define CONVENTION __stdcall
+```
 
 ### smClientJava Project
 If we do not have to configure the Path to the Java JDK installation folder, it will give us the following error.
@@ -58,5 +57,12 @@ If we do not have to configure the Path to the Java JDK installation folder, it 
 
 What we must do is download and install JDK if we do not have it installed, we can download it here https://www.oracle.com/java/technologies/javase-jdk13-downloads.html
 
+After having installed it, we must review the settings of our project "smClientJava", right click `smClientJava-> Settings` then in the left panel we choose `Compiler`, and we must check if we have correctly added the path in `Include Paths`, the folder path must be entered `include `and `win32 `(If we are on a 64-bit Windows system), Example of a JDK version 12 on Windows 64Bits.
 
-
+Click on the three points on the right to edit, in the pop-up screen we have the following configuration (which must be modified depending on the installation path of your system)
+```
+.
+C:\Program Files\Java\jdk-12.0.2\include
+C:\Program Files\Java\jdk-12.0.2\include\win32
+```
+Then we click on `OK`, and then again on `OK` and we must have it configured, right click on the project and choose Rebuild, and it must already compile correctly, to choose if we want to compile for 32 bits or 64 bits, we follow the same steps mentioned For the previous project, it is enough to change the Compiler between TDM-GCC-32 or TDM-GCC-64.
