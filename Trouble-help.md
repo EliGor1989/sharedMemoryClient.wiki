@@ -12,6 +12,9 @@ Example for the function "openMemory"
 [DllImport (dllPath, EntryPoint = "openMemory@8", CallingConvention = CallingConvention.StdCall)]`
 static extern int openMemory (String memoryName, int typeCode);
 ```
+### **2. Error: System.BadImageFormatException:**
+Most likely, the architecture for which visual studio is compiling, does not correspond to the library architecture, Example, we want to use the 64Bit library but we are compiling for "Any CPU" or "x86".
+**Solution:** Change to the correct compiler type, if we do not have it added we must follow the following steps: Click on the combo box of architecture types next to "Debug" and choose "Configuration Manager", in the new window that appears click on the combo box under "Platform" and choose "New", in the new window we choose what new support we want to create, for example "x64" and specify from where we want to copy the settings, there we choose "Any CPU". We click OK and then Close. With this we have already added the support and we can choose it in the combo box.
 
 # Errors in the use of DLL in Excel
 
