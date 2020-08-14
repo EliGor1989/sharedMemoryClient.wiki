@@ -14,7 +14,7 @@ Let's review the main features of the project one by one.
 ### Integrated Development Environment - CodeLite and MinGW
 The CodeLite IDE has been used in its version 14, it has been tested on both Windows X86 and X64 architecture, [CodeLite can be downloaded here](https://downloads.codelite.org/).
 
-When you open CodeLite, the Wizard will run to find the compilers that are installed on your computer, **the project used the TDM-GCC MinGW-32 and TDM-GCC MinGW-64 compiler** in its version 5.1.0-2, which corresponds to support for both 32Bits and 64Bits (First install MinGW/TDM and then Install MinGW-W64/TDM64), [TDM-GCC installer can be downloader here](https://sourceforge.net/projects/tdm-gcc/). We have installed it in C:\TDM-GCC-32 and C:\TDM-GCC-64 with the default settings.
+When you open CodeLite, the Wizard will run to find the compilers that are installed on your computer, **the project used the TDM-GCC MinGW-32 and TDM-GCC MinGW-64 compiler** in its version 5.1.0-2, which corresponds to support for both 32Bits and 64Bits (First install MinGW/TDM and then Install MinGW-W64/TDM64), [TDM-GCC installer can be downloader here](https://jmeubank.github.io/tdm-gcc/download/). We have installed it in C:\TDM-GCC-32 and C:\TDM-GCC-64 with the default settings.
 
 When we have installed MinGW-TDM we open CodeLite and look for the new compilers for this we go to **_Settings->Build Settings_** here we see an icon of a magnifying glass, when you click we will see a pop-up screen with the list of compilers found, there you must To be listed our MinGW in the versions that we have installed, if you have recognized them we only click on OK, this will add the new compilers found and they will be listed on the left side, we click on OK and that's it.
 
