@@ -13,7 +13,7 @@ This function opens a memory with a specific name (memoryName) and a specified t
                 1 = Integer
                 2 = Float
                 3 = Double
-                4 = String (max 13 character), you can change this limit in the implementation code.
+                4 = String (max 64 character), you can change this limit in the implementation code.
 ```
 **Return**:
 ```
